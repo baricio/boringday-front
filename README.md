@@ -1,83 +1,98 @@
-# React + TypeScript + Vite
+# BoringDay Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Never stay bored. Find something happening near you.**
 
-Currently, two official plugins are available:
+> [!NOTE]
+> This project is a work in progress. The interface is still a static prototype and is not connected to the API yet.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## React Compiler
+BoringDay Web is the front end of BoringDay. You pick a city in Brazil and it shows the experiences happening there **today**: shows, talks, workshops, parties and more. The data comes from the [BoringDay API](https://github.com/baricio/boringday).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Table of contents
 
-## Expanding the ESLint configuration
+- [Status](#status)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Connecting to the API](#connecting-to-the-api)
+- [Project structure](#project-structure)
+- [Design tooling](#design-tooling)
+- [License](#license)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Status
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Feature | State |
+| --- | --- |
+| Base layout (header, content, footer) | Done |
+| Tailwind CSS setup | Done |
+| City selection | Planned |
+| Fetching experiences from the API | Planned |
+| Experiences list | Planned |
+| Loading and error states | Planned |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Requirements
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Dependency | Version |
+| --- | --- |
+| [Node.js](https://nodejs.org) | 20.19+ or 22.12+ (required by Vite 8) |
+| [npm](https://docs.npmjs.com/cli) | Bundled with Node.js |
 
+## Getting started
+
+```bash
+git clone https://github.com/<your-user>/boringday-web.git
+cd boringday-web
+
+npm install
+npm run dev   # starts the app at http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server with hot reload. |
+| `npm run build` | Type-check with `tsc` and create a production build in `dist/`. |
+| `npm run preview` | Serve the production build locally. |
+| `npm run lint` | Lint the code with ESLint. |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Connecting to the API
 
+> Planned: the app does not call the API yet.
+
+The front end will consume the [BoringDay API](https://github.com/baricio/boringday). Follow its [getting started guide](https://github.com/baricio/boringday#getting-started) to run it locally. By default it listens on `http://localhost:8000` and exposes one endpoint:
+
+```bash
+curl "http://localhost:8000/api/experience?city=sao-paulo-sp"
 ```
 
-## FigCraft MCP
+See the API's [reference](https://github.com/baricio/boringday#api-reference) for the response format.
 
-O servidor MCP `figcraft` (ver [.vscode/mcp.json](.vscode/mcp.json) e [.mcp.json](.mcp.json)) usa o app desktop FigCraft via `figcraft-cli mcp`.
+## Project structure
 
-- Ative **Preferences › AI agents** no FigCraft (ou o switch AI-MCP no ArtCraft Launcher); caso contrário, as chamadas correm numa sessão headless sem janela.
-- O acesso a ficheiros fica confinado a [design/](design); guarde aí os ficheiros `.figcraft` e exports.
-- Se o app estiver fechado, `--when-closed launch` abre-o automaticamente.
+```text
+src/
+├── main.tsx      # App entry point
+├── App.tsx       # Main page
+└── *.css         # Tailwind import and styles
+public/           # Static assets
+design/           # Design files (FigCraft)
+skills/           # Agent skills (e.g. commit)
+```
+
+## Design tooling
+
+The `figcraft` [MCP](https://modelcontextprotocol.io) server lets AI agents work with the FigCraft desktop app through `figcraft-cli mcp`. It is configured in [.mcp.json](.mcp.json) and [.vscode/mcp.json](.vscode/mcp.json).
+
+- Turn on **Preferences › AI agents** in FigCraft (or the AI-MCP switch in the ArtCraft Launcher). Otherwise calls run in a headless session without a window.
+- File access is limited to [design/](design). Keep `.figcraft` files and exports there.
+- If the app is closed, `--when-closed launch` opens it automatically.
+
+## License
+
+Released under the [MIT License](LICENSE).
