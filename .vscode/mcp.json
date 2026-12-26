@@ -1,0 +1,17 @@
+{
+  "servers": {
+    "figcraft": {
+      "type": "stdio",
+      "command": "figcraft-cli",
+      "args": [
+        "mcp",
+        "--when-closed",
+        "launch",
+        "--automation-read-root",
+        "${workspaceFolder}/design",
+        "--automation-write-root",
+        "${workspaceFolder}/design"
+      ]
+    }
+  }
+}

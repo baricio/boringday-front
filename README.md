@@ -73,3 +73,11 @@ export default defineConfig([
 ])
 
 ```
+
+## FigCraft MCP
+
+O servidor MCP `figcraft` (ver [.vscode/mcp.json](.vscode/mcp.json) e [.mcp.json](.mcp.json)) usa o app desktop FigCraft via `figcraft-cli mcp`.
+
+- Ative **Preferences › AI agents** no FigCraft (ou o switch AI-MCP no ArtCraft Launcher); caso contrário, as chamadas correm numa sessão headless sem janela.
+- O acesso a ficheiros fica confinado a [design/](design); guarde aí os ficheiros `.figcraft` e exports.
+- Se o app estiver fechado, `--when-closed launch` abre-o automaticamente.
