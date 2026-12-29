@@ -79,6 +79,9 @@ See the API's [reference](https://github.com/baricio/boringday#api-reference) fo
 src/
 ├── main.tsx      # App entry point
 ├── App.tsx       # Main page
+├── components/
+│   ├── layout/       # Page shell: Layout, Header, Footer
+│   └── experience/   # ExperienceCard
 └── *.css         # Tailwind import and styles
 public/           # Static assets
 design/           # Design files (FigCraft)
