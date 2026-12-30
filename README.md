@@ -85,13 +85,16 @@ src/
 └── *.css         # Tailwind import and styles
 public/           # Static assets
 design/           # Design files (FigCraft)
+scripts/          # Development scripts (FigCraft MCP launcher)
 skills/           # Agent skills (e.g. commit)
 ```
 
 ## Design tooling
 
-The `figcraft` [MCP](https://modelcontextprotocol.io) server lets AI agents work with the FigCraft desktop app through `figcraft-cli mcp`. It is configured in [.mcp.json](.mcp.json) and [.vscode/mcp.json](.vscode/mcp.json).
+The `figcraft` [MCP](https://modelcontextprotocol.io) server lets AI agents work with the FigCraft desktop app through its command line tool. It is configured in [.mcp.json](.mcp.json) and [.vscode/mcp.json](.vscode/mcp.json), which both run [scripts/figcraft-mcp.mjs](scripts/figcraft-mcp.mjs).
 
+- Install FigCraft first. The script finds `figcraft-cli` or `figcraft.cli` (snap) on the `PATH`; for any other location, set `FIGCRAFT_CLI` to its full path.
+- Start your agent from the project root, because `.mcp.json` uses a relative path.
 - Turn on **Preferences › AI agents** in FigCraft (or the AI-MCP switch in the ArtCraft Launcher). Otherwise calls run in a headless session without a window.
 - File access is limited to [design/](design). Keep `.figcraft` files and exports there.
 - If the app is closed, `--when-closed launch` opens it automatically.

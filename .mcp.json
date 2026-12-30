@@ -2,16 +2,8 @@
   "mcpServers": {
     "figcraft": {
       "type": "stdio",
-      "command": "figcraft-cli",
-      "args": [
-        "mcp",
-        "--when-closed",
-        "launch",
-        "--automation-read-root",
-        "/home/fcunha/projects/boringday/design",
-        "--automation-write-root",
-        "/home/fcunha/projects/boringday/design"
-      ],
+      "command": "node",
+      "args": ["scripts/figcraft-mcp.mjs"],
       "tools": ["*"]
     }
   }
