@@ -1,6 +1,85 @@
 @import "tailwindcss";
+@import "@fontsource-variable/ubuntu-sans/wdth.css";
 
-body {
-  color: var(--text-stone-900);
-  font-family: sans-serif;
+@theme {
+  --font-sans: 'Ubuntu Sans Variable', sans-serif;
+  --animate-mouth-close: mouth-close 0.3s ease-in forwards;
+  --animate-mouth-open: mouth-open 0.6s ease-out;
+  --animate-appear: appear 0.1s 0.25s linear backwards;
+
+  /* It shrinks to the size of the closed mouth, which then takes its place. */
+  @keyframes mouth-close {
+    85% { opacity: 1; }
+    to { transform: scale(0.3, 0.03); opacity: 0; }
+  }
+
+  /* The overshoot is the yawn: the mouth stretches past its size, then settles. */
+  @keyframes mouth-open {
+    from { transform: scale(0.3, 0.03); }
+    60% { transform: scale(0.96, 1.08); }
+  }
+
+  @keyframes appear {
+    from { opacity: 0; }
+  }
+}
+
+@utility font-display {
+  font-stretch: 75%;
+  font-weight: 800;
+}
+
+@layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply overflow-x-clip bg-amber-300 font-medium text-stone-950;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-blue-700;
+  }
+
+  /* Headings that only receive focus from code, to move the screen reader. */
+  [tabindex='-1']:focus-visible {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .mouth-slot {
+    transform: translateX(calc(var(--offset) * 91.6% + var(--drag) * 1px)) scale(var(--scale));
+    transition: transform 0.25s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media (width >= 64rem) {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  /* The sizes also depend on the height, so the desktop home fits the window without scrolling. */
+  .home-page {
+    --face: min(100vw - 5rem, 26.25rem);
+
+    @apply mx-auto flex min-h-svh max-w-160 flex-col px-5 pt-5 pb-6;
+
+    @media (width >= 64rem) {
+      --face: clamp(17.5rem, min(36.1vw, (100svh - 25.6rem) * 1.198), 32.5rem);
+      --headline: clamp(4.5rem, min(9.44vw, 15.1svh), 8.5rem);
+
+      @apply max-w-360 px-20 pt-7 pb-4;
+    }
+  }
 }
