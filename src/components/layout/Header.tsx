@@ -1,7 +1,14 @@
-export function Header() {
+import type { ReactNode } from 'react'
+
+type HeaderProps = {
+  children?: ReactNode
+}
+
+export function Header({ children }: HeaderProps) {
   return (
-    <header className="flex justify-between items-center p-6 bg-amber-900">
-      <h1 className="text-2xl font-bold text-white font-serif">Boring Day 🥱</h1>
+    <header className="flex items-center justify-between gap-4">
+      <p className="font-display text-[1.75rem]/8 whitespace-nowrap">Sem Tédio</p>
+      {children}
     </header>
   )
 }

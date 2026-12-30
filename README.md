@@ -3,7 +3,7 @@
 **Never stay bored. Find something happening near you.**
 
 > [!NOTE]
-> This project is a work in progress. The interface is still a static prototype and is not connected to the API yet.
+> This project is a work in progress. The interface is ready, but it shows sample events and is not connected to the API yet.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -11,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-BoringDay Web is the front end of BoringDay. You pick a city in Brazil and it shows the experiences happening there **today**: shows, talks, workshops, parties and more. The data comes from the [BoringDay API](https://github.com/baricio/boringday).
+BoringDay Web is the front end of BoringDay. It finds your city and suggests three random experiences happening there **today**: shows, talks, workshops, parties and more. Its public name is **Sem Tédio**. The data will come from the [BoringDay API](https://github.com/baricio/boringday).
 
 ## Table of contents
 
@@ -28,12 +28,11 @@ BoringDay Web is the front end of BoringDay. You pick a city in Brazil and it sh
 
 | Feature | State |
 | --- | --- |
-| Base layout (header, content, footer) | Done |
-| Tailwind CSS setup | Done |
-| City selection | Planned |
+| Draw of three experiences, details and full agenda | Done, with sample events |
+| Loading, empty and error states | Done |
+| Asking for the browser location | Done |
+| Finding the city of a location, and the cities nearby | Sample implementation |
 | Fetching experiences from the API | Planned |
-| Experiences list | Planned |
-| Loading and error states | Planned |
 
 ## Requirements
 
@@ -60,10 +59,13 @@ npm run dev   # starts the app at http://localhost:5173
 | `npm run build` | Type-check with `tsc` and create a production build in `dist/`. |
 | `npm run preview` | Serve the production build locally. |
 | `npm run lint` | Lint the code with ESLint. |
+| `npm test` | Run the unit tests of the draw and the schedule with Vitest. |
+
+In development, `?estado=` opens a state for review without asking for the location: `localizando`, `sem-permissao`, `carregando`, `regiao`, `poucos`, `vazio`, `erro` or `sem-dados`. The production build ignores it.
 
 ## Connecting to the API
 
-> Planned: the app does not call the API yet.
+> Planned: the app does not call the API yet. The three functions to replace are in [src/data/experiences.ts](src/data/experiences.ts).
 
 The front end will consume the [BoringDay API](https://github.com/baricio/boringday). Follow its [getting started guide](https://github.com/baricio/boringday#getting-started) to run it locally. By default it listens on `http://localhost:8000` and exposes one endpoint:
 
@@ -78,11 +80,12 @@ See the API's [reference](https://github.com/baricio/boringday#api-reference) fo
 ```text
 src/
 ├── main.tsx      # App entry point
-├── App.tsx       # Main page
-├── components/
-│   ├── layout/       # Page shell: Layout, Header, Footer
-│   └── experience/   # ExperienceCard
-└── *.css         # Tailwind import and styles
+├── App.tsx       # Chooses the screen for the state of the data
+├── components/   # Screens (home, agenda) and the parts they share
+├── hooks/        # Location and data, draw, screens in the browser history
+├── lib/          # Draw, schedule and text formatting, with their tests
+├── data/         # Access to the data, with sample events for now
+└── index.css     # Tailwind import, font and styles
 public/           # Static assets
 design/           # Design files (FigCraft)
 scripts/          # Development scripts (FigCraft MCP launcher)
